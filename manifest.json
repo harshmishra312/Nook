@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "Nook",
+  "version": "1.5.0",
+  "description": "Cozy saved spaces for tab groups, a YouTube queue that survives restarts, and a movie list.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "contextMenus",
+    "notifications",
+    "alarms",
+    "favicon",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://api.themoviedb.org/*",
+    "https://image.tmdb.org/*",
+    "https://upload.wikimedia.org/*",
+    "https://commons.wikimedia.org/*",
+    "https://www.googleapis.com/*",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Nook",
+    "default_popup": "app.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "lib.js",
+        "content-youtube.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.co.in/search*"
+      ],
+      "js": [
+        "lib.js",
+        "content-google.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "app.html",
+        "app.css",
+        "app.js",
+        "lib.js",
+        "movieinfo.js",
+        "icons/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+N"
+      },
+      "description": "Open Nook"
+    }
+  }
+}

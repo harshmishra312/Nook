@@ -1,0 +1,27 @@
+# Pushing a tag such as v1.5.0 packages Nook and publishes it as a GitHub release.
+# Friends' copies with auto-updates on pick it up by themselves.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag and manifest.json must agree
+        run: test "$(jq -r .version manifest.json)" = "${GITHUB_REF_NAME#v}"
+      - name: Check the scripts parse
+        run: for f in *.js; do node --check "$f"; done
+      - name: Package
+        run: |
+          mkdir -p dist/Nook
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'dist' --exclude 'releases' --exclude '.gitignore' ./ dist/Nook/
+          (cd dist && zip -qr ../Nook.zip Nook)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Nook.zip --title "Nook ${GITHUB_REF_NAME#v}" --notes-file CHANGES.md

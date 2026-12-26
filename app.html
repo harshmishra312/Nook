@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nook</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon32.png" alt=""><span>Nook</span></div>
+    <nav class="tabs" id="tabs">
+      <button data-view="spaces">Spaces</button>
+      <button data-view="youtube">YouTube</button>
+      <button data-view="movies">Movies</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="expand" title="Open as a full page">⤢</button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <div id="toast" class="toast" role="status"></div>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <script src="lib.js"></script>
+  <script src="imgcache.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
